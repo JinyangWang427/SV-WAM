@@ -20,19 +20,19 @@ Each clip presents the synchronized six-view trajectory projection and BEV compa
 
 **Comparison Case 01** · 10.0 s
 
-<video src="images/videos/planning_comparisons/comparison_case_01.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/planning_comparisons/comparison_case_01.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 **Comparison Case 02** · 10.0 s
 
-<video src="images/videos/planning_comparisons/comparison_case_02.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/planning_comparisons/comparison_case_02.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 **Comparison Case 03** · 8.5 s
 
-<video src="images/videos/planning_comparisons/comparison_case_03.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/planning_comparisons/comparison_case_03.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 **Comparison Case 04** · 7.5 s
 
-<video src="images/videos/planning_comparisons/comparison_case_04.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/planning_comparisons/comparison_case_04.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 ### 🚘 Ours Cases
 
@@ -40,19 +40,19 @@ These examples show the performance of our planner across complex driving scenar
 
 **Ours Case 01** · 10.0 s
 
-<video src="images/videos/ours_cases/ours_case_01.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/ours_cases/ours_case_01.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 **Ours Case 02** · 10.0 s
 
-<video src="images/videos/ours_cases/ours_case_02.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/ours_cases/ours_case_02.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 **Ours Case 03** · 10.0 s
 
-<video src="images/videos/ours_cases/ours_case_03.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/ours_cases/ours_case_03.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 **Ours Case 04** · 4.0 s
 
-<video src="images/videos/ours_cases/ours_case_04.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/ours_cases/ours_case_04.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 **Qualitative Comparison** · In a challenging NAVSIMv2 turning scenario, Ours follows the ground-truth path and road geometry more closely than DriveLaW and DriveVLA-W0.
 
@@ -62,7 +62,7 @@ These examples show the performance of our planner across complex driving scenar
 
 This video presents a common left-turn scenario in which the ego vehicle needs to enter a left-turn waiting lane. It initially shows only the front-view context, which misses the vehicle approaching from the rear-left blind zone; it then switches to all six views and highlights the previously unseen vehicle.
 
-<video src="images/videos/left_turn_view_transition.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+<video src="images/videos/left_turn_view_transition.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
 
 ### 🌍 Zero-Shot Transfer
 
