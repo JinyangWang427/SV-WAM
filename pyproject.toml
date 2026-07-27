@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sv-wam-planner"
+version = "0.1.0"
+description = "SV-WAM: an efficient surround-view world-action model for end-to-end autonomous driving."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate",
+    "beautifulsoup4",
+    "decord",
+    "diffusers",
+    "einops",
+    "ftfy",
+    "h5py",
+    "huggingface-hub",
+    "imageio",
+    "imageio-ffmpeg",
+    "lmdb",
+    "matplotlib",
+    "nuplan-devkit",
+    "numpy",
+    "omegaconf",
+    "opencv-python",
+    "packaging",
+    "pandas",
+    "paramiko",
+    "Pillow",
+    "psutil",
+    "pyarrow",
+    "pyzmq",
+    "PyYAML",
+    "regex",
+    "safetensors",
+    "scipy",
+    "shapely",
+    "tensorboard",
+    "torch",
+    "torchvision",
+    "tqdm",
+    "transformers",
+    "tyro",
+]
+
+[project.optional-dependencies]
+lerobot = [
+    "av",
+    "datasets",
+    "lerobot==0.3.2",
+    "typing_extensions",
+]
+metrics = [
+    "lpips",
+    "pytorch-fid",
+    "scikit-image",
+    "terminaltables",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["svwam*", "svwam_engine*", "svwam_data*", "svwam_nn*"]
+exclude = ["scripts*"]
