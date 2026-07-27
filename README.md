@@ -16,95 +16,53 @@ Despite processing the substantially larger input from six surround-view cameras
 
 ### 🎞️ DriveLaW / DriveVLA-W0 / Ours Comparison
 
-Each clip presents the synchronized six-view trajectory projection and BEV comparison. Purple denotes **DriveVLA-W0**, blue denotes **DriveLaW**, red denotes **Ours**, and green denotes **GT**. Click a preview to open the video.
+Each clip presents the synchronized six-view trajectory projection and BEV comparison. Purple denotes **DriveVLA-W0**, blue denotes **DriveLaW**, red denotes **Ours**, and green denotes **GT**.
 
-<table>
-  <tr>
-    <td width="100%">
-      <a href="images/videos/planning_comparisons/comparison_case_01.mp4">
-        <img src="images/videos/planning_comparisons/comparison_case_01_poster.jpg" alt="Planning comparison case 1" width="100%">
-      </a>
-      <br><b>Comparison Case 01</b> · 10.0 s
-    </td>
-  </tr>
-  <tr>
-    <td width="100%">
-      <a href="images/videos/planning_comparisons/comparison_case_02.mp4">
-        <img src="images/videos/planning_comparisons/comparison_case_02_poster.jpg" alt="Planning comparison case 2" width="100%">
-      </a>
-      <br><b>Comparison Case 02</b> · 10.0 s
-    </td>
-  </tr>
-  <tr>
-    <td width="100%">
-      <a href="images/videos/planning_comparisons/comparison_case_03.mp4">
-        <img src="images/videos/planning_comparisons/comparison_case_03_poster.jpg" alt="Planning comparison case 3" width="100%">
-      </a>
-      <br><b>Comparison Case 03</b> · 8.5 s
-    </td>
-  </tr>
-  <tr>
-    <td width="100%">
-      <a href="images/videos/planning_comparisons/comparison_case_04.mp4">
-        <img src="images/videos/planning_comparisons/comparison_case_04_poster.jpg" alt="Planning comparison case 4" width="100%">
-      </a>
-      <br><b>Comparison Case 04</b> · 7.5 s
-    </td>
-  </tr>
-</table>
+**Comparison Case 01** · 10.0 s
+
+<video src="images/videos/planning_comparisons/comparison_case_01.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+
+**Comparison Case 02** · 10.0 s
+
+<video src="images/videos/planning_comparisons/comparison_case_02.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+
+**Comparison Case 03** · 8.5 s
+
+<video src="images/videos/planning_comparisons/comparison_case_03.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+
+**Comparison Case 04** · 7.5 s
+
+<video src="images/videos/planning_comparisons/comparison_case_04.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
 
 ### 🚘 Ours Cases
 
-These examples show the performance of our planner across complex driving scenarios. Red denotes **Ours**, and green denotes **GT**. Click a preview to open the video.
+These examples show the performance of our planner across complex driving scenarios. Red denotes **Ours**, and green denotes **GT**.
 
-<table>
-  <tr>
-    <td width="100%">
-      <a href="images/videos/ours_cases/ours_case_01.mp4">
-        <img src="images/videos/ours_cases/ours_case_01_poster.jpg" alt="Ours case 1" width="100%">
-      </a>
-      <br><b>Ours Case 01</b> · 10.0 s
-    </td>
-  </tr>
-  <tr>
-    <td width="100%">
-      <a href="images/videos/ours_cases/ours_case_02.mp4">
-        <img src="images/videos/ours_cases/ours_case_02_poster.jpg" alt="Ours case 2" width="100%">
-      </a>
-      <br><b>Ours Case 02</b> · 10.0 s
-    </td>
-  </tr>
-  <tr>
-    <td width="100%">
-      <a href="images/videos/ours_cases/ours_case_03.mp4">
-        <img src="images/videos/ours_cases/ours_case_03_poster.jpg" alt="Ours case 3" width="100%">
-      </a>
-      <br><b>Ours Case 03</b> · 10.0 s
-    </td>
-  </tr>
-  <tr>
-    <td width="100%">
-      <a href="images/videos/ours_cases/ours_case_04.mp4">
-        <img src="images/videos/ours_cases/ours_case_04_poster.jpg" alt="Ours case 4" width="100%">
-      </a>
-      <br><b>Ours Case 04</b> · 4.0 s
-    </td>
-  </tr>
-  <tr>
-    <td width="100%">
-      <img src="images/qualitative_comparison.png" alt="Qualitative comparison in a challenging turning scenario" width="100%">
-      <br><b>Qualitative Comparison</b> · In a challenging NAVSIMv2 turning scenario, Ours follows the ground-truth path and road geometry more closely than DriveLaW and DriveVLA-W0.
-    </td>
-  </tr>
-</table>
+**Ours Case 01** · 10.0 s
+
+<video src="images/videos/ours_cases/ours_case_01.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+
+**Ours Case 02** · 10.0 s
+
+<video src="images/videos/ours_cases/ours_case_02.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+
+**Ours Case 03** · 10.0 s
+
+<video src="images/videos/ours_cases/ours_case_03.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+
+**Ours Case 04** · 4.0 s
+
+<video src="images/videos/ours_cases/ours_case_04.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
+
+**Qualitative Comparison** · In a challenging NAVSIMv2 turning scenario, Ours follows the ground-truth path and road geometry more closely than DriveLaW and DriveVLA-W0.
+
+![Qualitative comparison in a challenging turning scenario](images/qualitative_comparison.png)
 
 ### 👁️ Front-only vs. Surround-view Perception
 
 This video presents a common left-turn scenario in which the ego vehicle needs to enter a left-turn waiting lane. It initially shows only the front-view context, which misses the vehicle approaching from the rear-left blind zone; it then switches to all six views and highlights the previously unseen vehicle.
 
-<a href="images/videos/left_turn_view_transition.mp4">
-  <img src="images/videos/left_turn_view_transition_poster.png" alt="Front-only to six-view driving clip" width="100%">
-</a>
+<video src="images/videos/left_turn_view_transition.mp4" controls muted style="width:100%; display:block; margin:16px 0;"></video>
 
 ### 🌍 Zero-Shot Transfer
 
