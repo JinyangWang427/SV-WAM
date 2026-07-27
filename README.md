@@ -4,35 +4,31 @@ Implementation for **SV-WAM: An Efficient Surround-View World-Action Model for E
 
 SV-WAM trains with six-view historical camera observations, future-video latent supervision, and action tokens in one masked world-action model. At deployment, the future-video branch is omitted and the action-only planner runs with a compact denoising schedule. The training objective combines action/video flow matching with a differentiable drivable-area-compliance regularizer.
 
-This review package contains source code and selected paper figures only. Model weights, datasets, map assets, pretrained video backbones, and baseline repositories are expected to be installed separately.
+This review package contains source code and selected visualizations. Model weights, datasets, map assets, pretrained video backbones, and baseline repositories are expected to be installed separately.
 
 ## 🎥 Qualitative Results & Visualizations
 
 ### ⏱️ Latency and Planning Performance
 
+Despite processing the substantially larger input from six surround-view cameras, SV-WAM achieves lower preprocessed-input-to-trajectory latency and higher NAVSIMv2 EPDMS than the compared world-model planners.
+
 ![Latency and EPDMS comparison](images/latency_epdms_comparison.png)
-
-### 👁️ Front-only vs. Surround-view Perception
-
-The first two seconds show the incomplete context available from the front camera alone. The clip then reveals all six views and highlights the approaching vehicle in the rear-left camera.
-
-<a href="images/videos/left_turn_view_transition.mp4">
-  <img src="images/videos/left_turn_view_transition_poster.png" alt="Front-only to six-view driving clip" width="100%">
-</a>
 
 ### 🎞️ DriveLaW / DriveVLA-W0 / Ours Comparison
 
-Each clip presents the synchronized six-view trajectory projection and BEV comparison. The embedded legend identifies **DriveLaW**, **DriveVLA-W0**, and **Ours**, with **GT** shown as the reference trajectory. Click a preview to open the video.
+Each clip presents the synchronized six-view trajectory projection and BEV comparison. Purple denotes **DriveVLA-W0**, blue denotes **DriveLaW**, red denotes **Ours**, and green denotes **GT**. Click a preview to open the video.
 
 <table>
   <tr>
-    <td width="50%">
+    <td width="100%">
       <a href="images/videos/planning_comparisons/comparison_case_01.mp4">
         <img src="images/videos/planning_comparisons/comparison_case_01_poster.jpg" alt="Planning comparison case 1" width="100%">
       </a>
       <br><b>Comparison Case 01</b> · 10.0 s
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td width="100%">
       <a href="images/videos/planning_comparisons/comparison_case_02.mp4">
         <img src="images/videos/planning_comparisons/comparison_case_02_poster.jpg" alt="Planning comparison case 2" width="100%">
       </a>
@@ -40,13 +36,15 @@ Each clip presents the synchronized six-view trajectory projection and BEV compa
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td width="100%">
       <a href="images/videos/planning_comparisons/comparison_case_03.mp4">
         <img src="images/videos/planning_comparisons/comparison_case_03_poster.jpg" alt="Planning comparison case 3" width="100%">
       </a>
       <br><b>Comparison Case 03</b> · 8.5 s
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td width="100%">
       <a href="images/videos/planning_comparisons/comparison_case_04.mp4">
         <img src="images/videos/planning_comparisons/comparison_case_04_poster.jpg" alt="Planning comparison case 4" width="100%">
       </a>
@@ -57,17 +55,19 @@ Each clip presents the synchronized six-view trajectory projection and BEV compa
 
 ### 🚘 Ours Cases
 
-These clips isolate **Ours** and **GT** for a clearer view of the predicted planning trajectory. Click a preview to open the video.
+These examples show the performance of our planner across complex driving scenarios. Red denotes **Ours**, and green denotes **GT**. Click a preview to open the video.
 
 <table>
   <tr>
-    <td width="50%">
+    <td width="100%">
       <a href="images/videos/ours_cases/ours_case_01.mp4">
         <img src="images/videos/ours_cases/ours_case_01_poster.jpg" alt="Ours case 1" width="100%">
       </a>
       <br><b>Ours Case 01</b> · 10.0 s
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td width="100%">
       <a href="images/videos/ours_cases/ours_case_02.mp4">
         <img src="images/videos/ours_cases/ours_case_02_poster.jpg" alt="Ours case 2" width="100%">
       </a>
@@ -75,34 +75,52 @@ These clips isolate **Ours** and **GT** for a clearer view of the predicted plan
     </td>
   </tr>
   <tr>
-    <td width="50%">
+    <td width="100%">
       <a href="images/videos/ours_cases/ours_case_03.mp4">
         <img src="images/videos/ours_cases/ours_case_03_poster.jpg" alt="Ours case 3" width="100%">
       </a>
       <br><b>Ours Case 03</b> · 10.0 s
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td width="100%">
       <a href="images/videos/ours_cases/ours_case_04.mp4">
         <img src="images/videos/ours_cases/ours_case_04_poster.jpg" alt="Ours case 4" width="100%">
       </a>
       <br><b>Ours Case 04</b> · 4.0 s
     </td>
   </tr>
+  <tr>
+    <td width="100%">
+      <img src="images/qualitative_comparison.png" alt="Qualitative comparison in a challenging turning scenario" width="100%">
+      <br><b>Qualitative Comparison</b> · In a challenging NAVSIMv2 turning scenario, Ours follows the ground-truth path and road geometry more closely than DriveLaW and DriveVLA-W0.
+    </td>
+  </tr>
 </table>
 
-### 🛣️ Qualitative Comparison
+### 👁️ Front-only vs. Surround-view Perception
 
-![Qualitative comparison](images/qualitative_comparison.png)
+This video presents a common left-turn scenario in which the ego vehicle needs to enter a left-turn waiting lane. It initially shows only the front-view context, which misses the vehicle approaching from the rear-left blind zone; it then switches to all six views and highlights the previously unseen vehicle.
+
+<a href="images/videos/left_turn_view_transition.mp4">
+  <img src="images/videos/left_turn_view_transition_poster.png" alt="Front-only to six-view driving clip" width="100%">
+</a>
 
 ### 🌍 Zero-Shot Transfer
+
+This in-house example evaluates zero-shot planning when entering a left-turn waiting lane. It compares our six-view model with the front-only PWM and Epona baselines, with none of the methods fine-tuned on the target domain. Epona misses the rear-left vehicle and collides, while PWM avoids the vehicle but drifts substantially from the ground truth; Ours remains closest to the ground-truth trajectory.
 
 ![Zero-shot comparison](images/zero_shot_comparison.png)
 
 ### 📐 View Coverage
 
+This controlled camera-coverage ablation compares the same planner with different visual inputs: **1-view** is front-only, **3-view** uses the front-left, front, and front-right cameras, and **6-view** uses the full six-camera surround view. Full six-view coverage provides rear and lateral context unavailable to the reduced-view settings, keeping the prediction closer to the ground-truth trajectory and lane center.
+
 ![View coverage comparison](images/view_coverage_comparison.png)
 
 ### 🔍 Attention Analysis
+
+This visualization shows action-to-view attention during a left lane change, averaged over the 30 transformer blocks. The future action tokens attend most strongly to the front-left and rear views, where the neighboring vehicle that constrains the maneuver appears, demonstrating that the planner uses side and rear context for lateral decisions.
 
 ![Attention view analysis](images/attention_view_analysis.png)
 
