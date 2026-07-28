@@ -6,6 +6,8 @@ SV-WAM trains with six-view historical camera observations, future-video latent 
 
 This review package contains source code and selected visualizations. Model weights, datasets, map assets, pretrained video backbones, and baseline repositories are expected to be installed separately.
 
+Click a video preview or its **Open MP4** link to access the corresponding file. After downloading and extracting the repository, open [`visualizations.html`](visualizations.html) in a browser for direct playback of all selected clips.
+
 ## 🎥 Qualitative Results & Visualizations
 
 ### ⏱️ Latency and Planning Performance
@@ -20,19 +22,21 @@ Each clip presents the synchronized six-view trajectory projection and BEV compa
 
 **Comparison Case 01** · 10.0 s
 
-<video src="images/videos/planning_comparisons/comparison_case_01.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+[![Planning comparison case 1](images/videos/planning_comparisons/comparison_case_02_poster.jpg)](images/videos/planning_comparisons/comparison_case_02.mp4)
 
-**Comparison Case 02** · 10.0 s
+[Open MP4](images/videos/planning_comparisons/comparison_case_02.mp4)
 
-<video src="images/videos/planning_comparisons/comparison_case_02.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+**Comparison Case 02** · 8.5 s
 
-**Comparison Case 03** · 8.5 s
+[![Planning comparison case 2](images/videos/planning_comparisons/comparison_case_03_poster.jpg)](images/videos/planning_comparisons/comparison_case_03.mp4)
 
-<video src="images/videos/planning_comparisons/comparison_case_03.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+[Open MP4](images/videos/planning_comparisons/comparison_case_03.mp4)
 
-**Comparison Case 04** · 7.5 s
+**Comparison Case 03** · 7.5 s
 
-<video src="images/videos/planning_comparisons/comparison_case_04.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+[![Planning comparison case 3](images/videos/planning_comparisons/comparison_case_04_poster.jpg)](images/videos/planning_comparisons/comparison_case_04.mp4)
+
+[Open MP4](images/videos/planning_comparisons/comparison_case_04.mp4)
 
 ### 🚘 Ours Cases
 
@@ -40,19 +44,21 @@ These examples show the performance of our planner across complex driving scenar
 
 **Ours Case 01** · 10.0 s
 
-<video src="images/videos/ours_cases/ours_case_01.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+[![Ours case 1](images/videos/ours_cases/ours_case_02_poster.jpg)](images/videos/ours_cases/ours_case_02.mp4)
+
+[Open MP4](images/videos/ours_cases/ours_case_02.mp4)
 
 **Ours Case 02** · 10.0 s
 
-<video src="images/videos/ours_cases/ours_case_02.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+[![Ours case 2](images/videos/ours_cases/ours_case_03_poster.jpg)](images/videos/ours_cases/ours_case_03.mp4)
 
-**Ours Case 03** · 10.0 s
+[Open MP4](images/videos/ours_cases/ours_case_03.mp4)
 
-<video src="images/videos/ours_cases/ours_case_03.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+**Ours Case 03** · 4.0 s
 
-**Ours Case 04** · 4.0 s
+[![Ours case 3](images/videos/ours_cases/ours_case_04_poster.jpg)](images/videos/ours_cases/ours_case_04.mp4)
 
-<video src="images/videos/ours_cases/ours_case_04.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+[Open MP4](images/videos/ours_cases/ours_case_04.mp4)
 
 **Qualitative Comparison** · In a challenging NAVSIMv2 turning scenario, Ours follows the ground-truth path and road geometry more closely than DriveLaW and DriveVLA-W0.
 
@@ -62,7 +68,9 @@ These examples show the performance of our planner across complex driving scenar
 
 This video presents a common left-turn scenario in which the ego vehicle needs to enter a left-turn waiting lane. It initially shows only the front-view context, which misses the vehicle approaching from the rear-left blind zone; it then switches to all six views and highlights the previously unseen vehicle.
 
-<video src="images/videos/left_turn_view_transition.mp4" controls muted style="width:100%; max-width:800px; display:block; margin:16px 0;"></video>
+[![Front-only to surround-view transition](images/videos/left_turn_view_transition_poster.png)](images/videos/left_turn_view_transition.mp4)
+
+[Open MP4](images/videos/left_turn_view_transition.mp4)
 
 ### 🌍 Zero-Shot Transfer
 
