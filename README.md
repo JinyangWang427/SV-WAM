@@ -97,6 +97,7 @@ PDF versions of the main visualizations are available in `images/pdf/`.
 - `train.py` - root training entry point
 - `inference.py` - root action-only inference server entry point
 - `evaluate.py` - root nuScenes/PWM-style evaluation entry point
+- `checkpoint.py` - official Wan2.2 base-asset downloader
 - `svwam/` - configs, model, trainer, pipeline, and transforms
 - `svwam_engine/` - config-driven training engine
 - `svwam_data/` - dataset, IO, image, and video utilities
@@ -126,8 +127,44 @@ pip install -e ".[metrics]"
 
 Set paths through environment variables or command-line arguments. The code does not bundle datasets, checkpoints, maps, or baseline repositories.
 
+### Wan2.2 Base Checkpoint
+
+SV-WAM initializes from the official **Wan2.2-TI2V-5B** checkpoint. Run the bundled downloader from the repository root:
+
 ```bash
-export WAN_MODEL_ID=/path/to/Wan2.2-TI2V-5B
+python checkpoint.py
+```
+
+By default, it downloads:
+
+- [Wan2.2-TI2V-5B-Diffusers](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers) for the base transformer, VAE, and Diffusers pipeline configuration.
+- The T5 encoder checkpoint and tokenizer files from the [original Wan2.2-TI2V-5B repository](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B), without duplicating its transformer and VAE weights.
+- The [official Wan2.2 source package](https://github.com/Wan-Video/Wan2.2), required by `scripts/compute_t5_embedding.py`.
+
+The default output layout is:
+
+```text
+checkpoints/
+├── Wan2.2-TI2V-5B-Diffusers/
+├── Wan2.2-TI2V-5B-T5/
+├── Wan2.2-source/
+└── checkpoint_manifest.json
+```
+
+Use `python checkpoint.py --dry-run` to inspect the targets, or `--skip-t5-assets --skip-source` when only the Diffusers checkpoint is needed.
+
+For training initialization:
+
+```bash
+export WAN_MODEL_ID="$PWD/checkpoints/Wan2.2-TI2V-5B-Diffusers"
+export WAN_PATH="$PWD/checkpoints/Wan2.2-TI2V-5B-T5"
+export WAN_SOURCE_ROOT="$PWD/checkpoints/Wan2.2-source"
+export SVWAM_TRANSFORMER_PATH="$WAN_MODEL_ID/transformer"
+```
+
+For inference or evaluation, keep `WAN_MODEL_ID` unchanged and set `SVWAM_TRANSFORMER_PATH` to the fine-tuned SV-WAM `transformer/` directory instead.
+
+```bash
 export SVWAM_TRANSFORMER_PATH=/path/to/svwam/checkpoint/transformer
 export SVWAM_STATS_PATH=/path/to/norm_stats.json
 export SVWAM_T5_EMBEDDING_PATH=/path/to/autodrive_t5_embedding.pt
