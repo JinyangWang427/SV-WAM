@@ -4,64 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sv-wam-planner"
-version = "0.1.0"
-description = "SV-WAM: an efficient surround-view world-action model for end-to-end autonomous driving."
+version = "0.2.0"
+description = "Six-view SV-WAM trajectory inference."
 readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
 dependencies = [
-    "accelerate",
-    "av",
-    "beautifulsoup4",
-    "decord",
-    "diffusers==0.36.0",
-    "einops>=0.8.1",
-    "ftfy",
-    "h5py",
-    "huggingface-hub",
-    "imageio",
-    "imageio-ffmpeg",
-    "lmdb",
-    "matplotlib",
-    "nuplan-devkit",
-    "numpy",
-    "omegaconf",
-    "opencv-python",
-    "packaging",
-    "pandas",
-    "peft>=0.17.0,<0.19",
-    "paramiko",
-    "Pillow",
-    "psutil",
-    "pyarrow",
-    "pyzmq",
-    "PyYAML",
-    "regex",
-    "safetensors",
-    "scipy",
-    "shapely",
-    "tensorboard",
-    "torch",
+    "torch>=2.0",
     "torchvision",
-    "tqdm",
+    "diffusers==0.36.0",
     "transformers>=4.57,<5",
-    "tyro",
+    "peft>=0.17,<0.19",
+    "accelerate>=0.26",
+    "huggingface-hub>=0.34,<1",
+    "safetensors>=0.3.1",
+    "numpy",
+    "Pillow",
 ]
 
-[project.optional-dependencies]
-lerobot = [
-    "av",
-    "datasets",
-    "lerobot==0.3.2",
-    "typing_extensions",
-]
-metrics = [
-    "lpips",
-    "pytorch-fid",
-    "scikit-image",
-    "terminaltables",
-]
+[project.scripts]
+svwam-infer = "svwam.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["svwam*", "svwam_engine*", "svwam_data*", "svwam_nn*"]
-exclude = ["scripts*"]
+include = ["svwam", "svwam.*"]

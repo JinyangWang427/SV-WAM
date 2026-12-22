@@ -1,10 +1,4 @@
-import runpy
-from pathlib import Path
-
-
-def main() -> None:
-    script = Path(__file__).resolve().parent / "scripts" / "inference_server_navsim.py"
-    runpy.run_path(str(script), run_name="__main__")
+from svwam.cli import main
 
 
 if __name__ == "__main__":
