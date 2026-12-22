@@ -4,6 +4,7 @@ import os
 
 import torch
 import torch.nn.functional as F
+from huggingface_hub import snapshot_download
 from diffusers.models import AutoencoderKLWan
 from einops import rearrange
 from svwam_engine import Trainer, ModuleDict
@@ -1525,8 +1526,4 @@ def get_model_path(model_name_or_path):
         return model_name_or_path
     if os.path.isabs(model_name_or_path):
         raise ValueError(f'{model_name_or_path} does not exist')
-    model_dir = get_model_dir()
-    model_path = os.path.join(model_dir, model_name_or_path)
-    if os.path.exists(model_path):
-        return model_path
-    return get_huggingface_model_path(model_name_or_path)
+    return snapshot_download(repo_id=model_name_or_path)

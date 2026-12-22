@@ -1,4 +1,5 @@
 import copy
+from importlib import import_module
 import json
 import os
 import pickle
@@ -64,12 +65,23 @@ def load_config(config_or_path: Any) -> Any:
     """Normalize various config inputs to a Config object.
 
     Args:
-        config_or_path: Directory path, JSON/YAML path, dict, or Config.
+        config_or_path: Directory/file path, Python config module, dict, or Config.
 
     Returns:
         Config: A Config wrapper instance.
     """
     if isinstance(config_or_path, str):
+        file_extensions = ('.json', '.yaml', '.yml', '.pkl', '.pickle')
+        if not os.path.exists(config_or_path) and not config_or_path.endswith(file_extensions):
+            try:
+                module = import_module(config_or_path)
+            except ModuleNotFoundError as exc:
+                # Support a dotted attribute as well as a module exporting
+                # `config`. Preserve missing dependency errors inside modules.
+                if exc.name != config_or_path:
+                    raise
+                return load_config(import_function(config_or_path))
+            return load_config(module.config)
         if os.path.isdir(config_or_path):
             config_path = os.path.join(config_or_path, 'config.json')
         else:

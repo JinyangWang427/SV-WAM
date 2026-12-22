@@ -10,10 +10,11 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "accelerate",
+    "av",
     "beautifulsoup4",
     "decord",
-    "diffusers",
-    "einops",
+    "diffusers==0.36.0",
+    "einops>=0.8.1",
     "ftfy",
     "h5py",
     "huggingface-hub",
@@ -27,6 +28,7 @@ dependencies = [
     "opencv-python",
     "packaging",
     "pandas",
+    "peft>=0.17.0,<0.19",
     "paramiko",
     "Pillow",
     "psutil",
@@ -41,7 +43,7 @@ dependencies = [
     "torch",
     "torchvision",
     "tqdm",
-    "transformers",
+    "transformers>=4.57,<5",
     "tyro",
 ]
 

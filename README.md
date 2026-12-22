@@ -116,6 +116,18 @@ pip install -e .
 
 Install CUDA-compatible `torch` and `torchvision` wheels for your platform if the default wheels do not match your environment.
 
+The release smoke environment uses Python 3.12, PyTorch 2.9.0,
+TorchVision 0.24.0, Diffusers 0.36.0, Transformers 4.57.1, Einops 0.8.1,
+and PEFT 0.17.1. The checked inference device is a PPU-ZW810E using its
+vendor PyTorch build. Install the appropriate PyTorch build for your device;
+the PPU smoke does not establish compatibility with every CUDA/Python version.
+
+Run the lightweight path/config/index regressions after installation:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 Optional helpers:
 
 ```bash
@@ -220,6 +232,10 @@ python inference.py \
 ```
 
 The inference path predicts action tokens directly and does not decode future video by default.
+The NAVSIM server consumes the precomputed T5 embedding and constructs the same
+`FlowMatchEulerDiscreteScheduler(shift=5.0)` pipeline as the planning evaluator.
+Inference only needs the fine-tuned transformer, Wan VAE, normalization JSON,
+and T5 embedding; it does not load the base T5 encoder or base transformer again.
 
 ## 📊 Evaluation
 
@@ -242,3 +258,14 @@ For OpenScene/NAVSIM action-only demos:
 python scripts/demo_navsim_action_only.py --help
 python scripts/inference_server_navsim.py --help
 ```
+
+For video demos, `--num_frames` counts the complete semantic timeline, including
+history. Use `--history_frames 4 --num_frames 16 --future_action_tokens 12
+--action_chunk 12 --return_images` for four history frames and twelve future
+frames. The Wan VAE path prepends one internal conditioning frame: the raw
+decoded video has 17 frames in this configuration. Semantic frames are raw
+indices `1:17`; discard the internal prefix before comparing with the 16-frame
+reference. To evaluate the first eight future frames, use semantic indices
+`4:12`, equivalent to raw indices `5:13`. Output videos use 2 Hz with
+`--vis_fps 2`. Do not equate raw decode length with the semantic prediction
+horizon.

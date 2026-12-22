@@ -156,6 +156,7 @@ def _save_video(video_tensor: torch.Tensor, save_path: str, fps: int) -> None:
 
 def get_policy(args: argparse.Namespace):
     from diffusers.models import AutoencoderKLWan
+    from diffusers.schedulers import FlowMatchEulerDiscreteScheduler
     from svwam.models.transformer_wa_casual import CasualWorldActionTransformer
     from svwam.pipeline.utils import (
         accumulate_relative_pose_sequence,
@@ -201,11 +202,18 @@ def get_policy(args: argparse.Namespace):
 
     vae = AutoencoderKLWan.from_pretrained(args.model_id, subfolder="vae", torch_dtype=torch.bfloat16)
     transformer = CasualWorldActionTransformer.from_pretrained(transformer_path).to(dtype)
-    pipe = WAPipeline.from_pretrained(
-        args.model_id,
+    # Conditioning is supplied by the precomputed T5 embedding below. Build
+    # exactly the same pipeline/scheduler as the published planning evaluator
+    # without loading an unused tokenizer, text encoder, or base transformer.
+    pipe = WAPipeline(
+        tokenizer=None,
+        text_encoder=None,
         vae=vae,
         transformer=transformer,
-        torch_dtype=dtype,
+        scheduler=FlowMatchEulerDiscreteScheduler(shift=5.0),
+        image_processor=None,
+        image_encoder=None,
+        transformer_2=None,
         expand_timesteps=bool(args.expand_timesteps),
         prepend_first_history_frame_for_vae=1,
         drop_initial_latent_frames=1,
