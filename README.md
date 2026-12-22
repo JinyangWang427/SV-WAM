@@ -33,6 +33,12 @@ Pass a local checkpoint directory or a Hugging Face model ID to `--checkpoint`.
 The model repository must be accessible to your account; a local asset path works
 offline. Remote model availability/access is separate from code installation.
 
+The trajectory checkpoint is
+[`jinyang11111/swam-nav-v4-best`](https://huggingface.co/jinyang11111/swam-nav-v4-best),
+verified at revision `6264736cd081bb90a4d9d4b465b1108616b2ed3f` against the
+files used for the workshop inference check. If the repository is private,
+authenticate with an account that has access using `hf auth login`.
+
 ```text
 svwam-checkpoint/
 ├── transformer/
@@ -40,6 +46,22 @@ svwam-checkpoint/
 │   └── diffusion_pytorch_model.bin  # or diffusion_pytorch_model.safetensors
 ├── norm_stats_autodrive_2hz_8action.json
 └── autodrive_t5_embedding.pt
+```
+
+Verified asset identities (SHA-256):
+
+| File | SHA-256 |
+|---|---|
+| `transformer/diffusion_pytorch_model.bin` | `58ac9f222ac5de154613e985739986979cd1ffdab817d69895522f4a10959862` |
+| `autodrive_t5_embedding.pt` | `da2b609525cff7bf7d4c74834cd9dfa50a373e7301f82652e839c93c34978af4` |
+
+For a fixed-version local download:
+
+```bash
+hf download jinyang11111/swam-nav-v4-best \
+  --revision 6264736cd081bb90a4d9d4b465b1108616b2ed3f \
+  --include 'transformer/*' norm_stats_autodrive_2hz_8action.json autodrive_t5_embedding.pt \
+  --local-dir checkpoints/svwam
 ```
 
 The historical `.bin` checkpoint is supported. The name `8action` in the
@@ -52,6 +74,18 @@ Only the `vae/` component is needed; the base transformer, tokenizer and large
 T5 encoder are not downloaded by the planner. You can pass `--vae` to use a
 local Diffusers directory containing `vae/`. Historical image encoding is still
 required even though the planner does not generate video.
+
+The checked VAE file has SHA-256
+`62cd18f19438e35b32ac63020e2852f566e9b02f46b6cdbd87972a356e3c6f4b`,
+matching upstream revision `b8fff7315c768468a5333511427288870b2e9635`:
+
+```bash
+hf download Wan-AI/Wan2.2-TI2V-5B-Diffusers \
+  --revision b8fff7315c768468a5333511427288870b2e9635 \
+  --include 'vae/*' --local-dir checkpoints/wan
+```
+
+Use `--checkpoint checkpoints/svwam --vae checkpoints/wan` with these downloads.
 
 Set `HF_HOME` to control the Hugging Face cache. For an offline run, provide local
 checkpoint/VAE directories and set `HF_HUB_OFFLINE=1`.
