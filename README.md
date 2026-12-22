@@ -191,6 +191,7 @@ svwam/
   models/transformer.py     # checkpoint-compatible model
 examples/prepare_navsim.py  # optional dataset adapter
 tests/                      # input, normalization and asset contracts
+docs/                       # static project page and demonstration media
 ```
 
 ```bash
@@ -200,6 +201,13 @@ python -m unittest discover -s tests -v
 The inference refactor is checked against the previous implementation using
 the same checkpoint, real observations, device and random seed. This is a
 functional regression check, not a reproduction of full benchmark scores.
+
+## Project page
+
+The [project page](https://jinyangwang427.github.io/SV-WAM/) is maintained in
+[`docs/`](docs/) on `main`. GitHub Pages publishes `main` → `/docs`; a separate
+website branch is not required. See [the website guide](docs/README.md) for local
+preview and deployment details.
 
 ## Acknowledgments and license
 

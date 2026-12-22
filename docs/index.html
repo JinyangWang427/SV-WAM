@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="VFMcDkiEX76Z3-xGh0-BiU8UFB8eLeQ339Pjil9XTVM" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="SV-WAM: An Efficient Surround-View World-Action Model for End-to-End Autonomous Driving. Project page with full-width qualitative demonstrations and visualizations.">
+<link rel="canonical" href="https://jinyangwang427.github.io/SV-WAM/">
+<meta property="og:title" content="SV-WAM | Project Page">
+<meta property="og:description" content="Surround-view world-action learning for efficient autonomous driving — paper, code, and full-resolution results.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinyangwang427.github.io/SV-WAM/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jinyangwang427.github.io/SV-WAM/images/videos/hugsim/nuscenes_scene-0138_hard_00_svwam_first16s.jpg">
+<title>SV-WAM | An Efficient Surround-View World-Action Model</title>
+<style>
+:root{--ink:#252525;--muted:#60646b;--rule:#dedfe2;--link:#2560a8;--max:1150px}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{font:16px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);margin:0;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{text-decoration:none}
+button{font:inherit}
+img,video{display:block;max-width:100%}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+.prose{max-width:900px;margin:0 auto}
+nav{border-bottom:1px solid var(--rule);background:#fff}
+nav .container{min-height:55px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+nav .brand{text-decoration:none;font-weight:700;color:#343434;font-size:16px}
+nav .navlinks{display:flex;flex-wrap:wrap;gap:18px}
+nav .navlinks a{font-size:13px;color:#565a5f;text-decoration:none}
+nav .navlinks a:hover{color:var(--link)}
+.hero{text-align:center;padding:65px 0 30px}
+h1{font-size:clamp(27px,3.8vw,44px);font-weight:700;line-height:1.24;letter-spacing:-.8px;margin:0 auto;max-width:1000px}
+.subtitle{color:#73777f;font-size:14px;margin:15px 0 0}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:27px 0 0}
+.button{color:#fff;background:#363a40;border:1px solid #363a40;text-decoration:none;border-radius:22px;display:inline-flex;gap:8px;align-items:center;justify-content:center;font-size:14px;font-weight:600;padding:7px 19px;min-width:96px;transition:background .15s}
+.button:hover{background:#585e66;text-decoration:none}
+.button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.one-line{font-size:15px;color:#555e68;margin:28px auto 0;max-width:900px;line-height:1.85}
+section{margin:68px auto 0}
+h2{text-align:center;font-size:27px;letter-spacing:-.3px;line-height:1.35;font-weight:690;margin:0 0 23px}
+h3{text-align:left;font-size:21px;line-height:1.5;font-weight:650;margin:38px 0 12px}
+.section-intro{max-width:930px;margin:0 auto 26px;text-align:center;color:var(--muted);font-size:15px;line-height:1.8}
+section p{color:#45494f}
+.teaser{margin:10px 0 0}
+.full-video{margin:0 auto 39px;max-width:100%}
+.video-wrapper{background:#0b0b0b;border:1px solid #d4d6d9;overflow:hidden}
+.full-video video{width:100%;height:auto;object-fit:contain;aspect-ratio:auto;max-height:none}
+.full-video figcaption{display:flex;align-items:baseline;gap:8px 16px;justify-content:space-between;flex-wrap:wrap;margin-top:10px;font-size:14px;color:#696e75}
+.full-video figcaption strong{font-size:15px;color:#2d3136}
+.full-video figcaption span{flex:1;text-align:left}
+.full-video figcaption a{font-size:13px;white-space:nowrap}
+.hero-teaser{max-width:var(--max);margin:15px auto 0}
+.hero-teaser figcaption{font-size:14px;text-align:center;line-height:1.75;max-width:890px;justify-content:center;margin:12px auto 0}
+.hero-teaser figcaption span{flex:none;text-align:center}
+.abstract{max-width:910px;margin:auto;text-align:justify;line-height:1.95}
+.abstract p{margin:0 0 12px}
+.method-list{max-width:910px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:27px}
+.method-list article{border-top:2px solid #777;padding-top:12px}
+.method-list h3{font-size:16px;margin:0 0 7px}
+.method-list p{font-size:14px;margin:0;color:var(--muted)}
+.group{border-top:1px solid var(--rule);padding-top:16px;margin-top:42px}
+.group h3{margin-top:0}
+.group-desc{margin:0 0 25px;color:var(--muted);font-size:15px}
+.full-figure{margin:0 0 42px;width:100%}
+.full-figure a>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto}
+.full-figure figcaption{text-align:center;margin:11px auto 0;font-size:14px;color:#666d73;line-height:1.75;max-width:980px}
+.full-figure figcaption strong{color:#353a40}
+.full-figure figcaption a{font-size:13px;white-space:nowrap;margin-left:5px}
+.figure-group{border-top:1px solid var(--rule);padding-top:17px;margin:44px 0 0}
+.figure-group h3{margin:0 0 19px;text-align:left}
+.figure-group p{font-size:14px;color:var(--muted);margin:0 0 20px}
+.important{font-size:14px;text-align:center;color:#666d73;margin-top:30px}
+footer{margin-top:70px;padding:27px 0 46px;border-top:1px solid var(--rule);font-size:13px;color:#777;text-align:center}
+footer .buttons{margin-top:10px}
+.skip{position:absolute;top:-60px;left:12px;padding:8px;background:white;z-index:4}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #3267a3;outline-offset:4px}
+@media(max-width:800px){
+ .hero{padding-top:42px}
+ h1{font-size:30px}
+ .method-list{grid-template-columns:1fr;gap:17px}
+ .container{padding:0 14px}
+ nav .container{padding-top:10px;padding-bottom:10px}
+ .full-video figcaption span{flex:0 0 100%;order:3}
+ .abstract{text-align:left}
+ .hero-teaser{margin-top:16px}
+ section{margin-top:53px}
+ h2{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+.hugsim-showcase{margin:22px auto 50px}.hugsim-showcase h2{margin:0 0 15px}.hugsim-video{margin:0 auto 35px}.hugsim-video video{width:100%;height:auto;aspect-ratio:1180/664;object-fit:contain}.hugsim-showcase .video-wrapper{width:100%}
+.hugsim-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.hugsim-grid .hugsim-video{min-width:0;margin:0}
+.hugsim-grid .hugsim-video figcaption{display:block;line-height:1.6;font-size:12px}
+.hugsim-grid .hugsim-video figcaption strong{display:block;font-size:13px}
+.hugsim-grid .hugsim-video figcaption span{display:block;text-align:left}
+.hugsim-grid .hugsim-video figcaption a{display:inline-block;margin-top:4px}
+@media(max-width:700px){.hugsim-grid{grid-template-columns:1fr;gap:26px}.hugsim-grid .hugsim-video figcaption{font-size:14px}.hugsim-grid .hugsim-video figcaption strong{font-size:15px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Site navigation"><div class="container"><a class="brand" href="#top">SV-WAM</a><div class="navlinks"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#hugsim">HUGSIM</a><a href="#demos">Videos</a><a href="#future-rollouts">Rollouts</a><a href="#figures">Results</a><a href="#supplementary">More Cases</a><a href="#inference">Inference</a></div></div></nav>
+<main id="main" class="container">
+<section class="hero" id="top">
+<h1>SV-WAM: An Efficient Surround-View World-Action Model for End-to-End Autonomous Driving</h1>
+<p class="subtitle">Research project page</p>
+<div class="buttons">
+<a class="button" href="https://arxiv.org/abs/2609.03602" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 13h7M9 17h7"/></svg>Paper</a>
+<a class="button" href="https://arxiv.org/pdf/2609.03602" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg>PDF</a>
+<a class="button" href="https://github.com/JinyangWang427/SV-WAM" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 3l-4 18"/></svg>Code</a>
+<a class="button" href="https://huggingface.co/jinyang11111/swam-nav-v4-best" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg>Weights</a>
+<a class="button" href="#hugsim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Video</a>
+</div>
+<p class="one-line">Learning from future visual dynamics during training, planning efficiently with six-camera surround-view observations at inference.</p>
+</section>
+
+<section class="hugsim-showcase" id="hugsim" aria-label="Closed-loop driving demonstrations in HUGSIM">
+<h2>Closed-loop Driving in HUGSIM</h2>
+<p class="section-intro">A featured 16-second nuScenes closed-loop demonstration, followed by three 7-second cases from PandaSet and Waymo.</p>
+<figure class="full-video hugsim-video">
+<div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/hugsim/nuscenes_scene-0138_hard_00_svwam_first16s.jpg" aria-label="nuScenes · Scene 0138 closed-loop driving in HUGSIM"><source src="images/videos/hugsim/nuscenes_scene-0138_hard_00_svwam_first16s.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>nuScenes · Scene 0138</strong><span>Closed-loop driving in HUGSIM · 16 s</span><a href="images/videos/hugsim/nuscenes_scene-0138_hard_00_svwam_first16s.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+<div class="hugsim-grid" aria-label="Three additional 7-second HUGSIM driving demonstrations">
+<figure class="full-video hugsim-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/hugsim/pandaset_124_hard_01_svwam_first7s.jpg" aria-label="PandaSet · Case 124 closed-loop driving in HUGSIM"><source src="images/videos/hugsim/pandaset_124_hard_01_svwam_first7s.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>PandaSet · Case 124</strong><span>Closed-loop driving in HUGSIM · 7 s</span><a href="images/videos/hugsim/pandaset_124_hard_01_svwam_first7s.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+<figure class="full-video hugsim-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/hugsim/pandaset_053_medium_00_svwam_first7s.jpg" aria-label="PandaSet · Case 053 closed-loop driving in HUGSIM"><source src="images/videos/hugsim/pandaset_053_medium_00_svwam_first7s.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>PandaSet · Case 053</strong><span>Closed-loop driving in HUGSIM · 7 s</span><a href="images/videos/hugsim/pandaset_053_medium_00_svwam_first7s.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+<figure class="full-video hugsim-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/hugsim/waymo_140045460035_0_200_hard_00_svwam_first7s.jpg" aria-label="Waymo · Closed-loop Example closed-loop driving in HUGSIM"><source src="images/videos/hugsim/waymo_140045460035_0_200_hard_00_svwam_first7s.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>Waymo · Closed-loop Example</strong><span>Closed-loop driving in HUGSIM · 7 s</span><a href="images/videos/hugsim/waymo_140045460035_0_200_hard_00_svwam_first7s.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="abstract">
+<h2>Abstract</h2>
+<div class="abstract"><p>World models offer a promising direction for end-to-end autonomous driving, but generating future videos at inference time can be computationally expensive. Using only a front-facing camera also limits access to side and rear traffic, which can be critical for turns, merges, and lane changes. SV-WAM learns from historical six-view camera observations, action tokens, and future-video latent supervision during training, while retaining efficient action-only inference at deployment. An action-centered causal attention mask prevents future-video information from leaking into action prediction, and a differentiable drivable-area compliance regularizer guides road-aware trajectories. The project evaluates the approach with driving benchmarks and qualitative comparisons, including cases illustrating the value of full surround-view perception.</p></div>
+</section>
+
+<section id="method">
+<h2>Method Overview</h2>
+<p class="section-intro">Learning from future video does not require generating future video when the planner is deployed.</p>
+<div class="method-list">
+<article><h3>Six-view perception</h3><p>Use front, lateral, and rear visual context rather than relying solely on the front-facing camera.</p></article>
+<article><h3>Joint world-action learning</h3><p>Train with action and future-video flow matching under action-centered causal attention.</p></article>
+<article><h3>Action-only inference</h3><p>Remove the future-video branch at deployment and regularize the training trajectory with drivable-area compliance.</p></article>
+</div>
+</section>
+
+<section id="demos">
+<h2>Qualitative Video Demonstrations</h2>
+<p class="section-intro">Eight planning demonstration videos from the original SV-WAM repository are included below. Every clip is displayed in its own full-width player without side-by-side compression or cropping. Use fullscreen for finer trajectory inspection.</p>
+<div class="group"><h3>Comparison with DriveLaW and DriveVLA-W0</h3>
+<p class="group-desc">Four synchronized multi-camera and bird's-eye-view planning comparisons. Purple: DriveVLA-W0; blue: DriveLaW; red: SV-WAM; green: ground truth.</p>
+<figure class="full-video">
+   <div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/planning_comparisons/comparison_case_01_poster.jpg" aria-label="Baseline Comparison 01"><source src="images/videos/planning_comparisons/comparison_case_01.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+   <figcaption><strong>Baseline Comparison 01</strong><span>DriveVLA-W0 (purple) · DriveLaW (blue) · SV-WAM (red) · GT (green)</span><a href="images/videos/planning_comparisons/comparison_case_01.mp4" target="_blank" rel="noopener noreferrer">Open original MP4 ↗</a></figcaption>
+ </figure>
+<figure class="full-video">
+   <div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/planning_comparisons/comparison_case_02_poster.jpg" aria-label="Baseline Comparison 02"><source src="images/videos/planning_comparisons/comparison_case_02.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+   <figcaption><strong>Baseline Comparison 02</strong><span>DriveVLA-W0 (purple) · DriveLaW (blue) · SV-WAM (red) · GT (green)</span><a href="images/videos/planning_comparisons/comparison_case_02.mp4" target="_blank" rel="noopener noreferrer">Open original MP4 ↗</a></figcaption>
+ </figure>
+<figure class="full-video">
+   <div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/planning_comparisons/comparison_case_03_poster.jpg" aria-label="Baseline Comparison 03"><source src="images/videos/planning_comparisons/comparison_case_03.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+   <figcaption><strong>Baseline Comparison 03</strong><span>DriveVLA-W0 (purple) · DriveLaW (blue) · SV-WAM (red) · GT (green)</span><a href="images/videos/planning_comparisons/comparison_case_03.mp4" target="_blank" rel="noopener noreferrer">Open original MP4 ↗</a></figcaption>
+ </figure>
+<figure class="full-video">
+   <div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/planning_comparisons/comparison_case_04_poster.jpg" aria-label="Baseline Comparison 04"><source src="images/videos/planning_comparisons/comparison_case_04.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+   <figcaption><strong>Baseline Comparison 04</strong><span>DriveVLA-W0 (purple) · DriveLaW (blue) · SV-WAM (red) · GT (green)</span><a href="images/videos/planning_comparisons/comparison_case_04.mp4" target="_blank" rel="noopener noreferrer">Open original MP4 ↗</a></figcaption>
+ </figure>
+</div>
+<div class="group"><h3>SV-WAM Planning Examples</h3>
+<p class="group-desc">Four further full-width videos showing the SV-WAM trajectory (red) and ground truth (green).</p>
+<figure class="full-video">
+   <div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/ours_cases/ours_case_01_poster.jpg" aria-label="SV-WAM Planning 01"><source src="images/videos/ours_cases/ours_case_01.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+   <figcaption><strong>SV-WAM Planning 01</strong><span>SV-WAM (red) · Ground Truth (green)</span><a href="images/videos/ours_cases/ours_case_01.mp4" target="_blank" rel="noopener noreferrer">Open original MP4 ↗</a></figcaption>
+ </figure>
+<figure class="full-video">
+   <div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/ours_cases/ours_case_02_poster.jpg" aria-label="SV-WAM Planning 02"><source src="images/videos/ours_cases/ours_case_02.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+   <figcaption><strong>SV-WAM Planning 02</strong><span>SV-WAM (red) · Ground Truth (green)</span><a href="images/videos/ours_cases/ours_case_02.mp4" target="_blank" rel="noopener noreferrer">Open original MP4 ↗</a></figcaption>
+ </figure>
+<figure class="full-video">
+   <div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/ours_cases/ours_case_03_poster.jpg" aria-label="SV-WAM Planning 03"><source src="images/videos/ours_cases/ours_case_03.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+   <figcaption><strong>SV-WAM Planning 03</strong><span>SV-WAM (red) · Ground Truth (green)</span><a href="images/videos/ours_cases/ours_case_03.mp4" target="_blank" rel="noopener noreferrer">Open original MP4 ↗</a></figcaption>
+ </figure>
+<figure class="full-video">
+   <div class="video-wrapper"><video controls muted playsinline preload="metadata" poster="images/videos/ours_cases/ours_case_04_poster.jpg" aria-label="SV-WAM Planning 04"><source src="images/videos/ours_cases/ours_case_04.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+   <figcaption><strong>SV-WAM Planning 04</strong><span>SV-WAM (red) · Ground Truth (green)</span><a href="images/videos/ours_cases/ours_case_04.mp4" target="_blank" rel="noopener noreferrer">Open original MP4 ↗</a></figcaption>
+ </figure>
+</div>
+</section>
+
+<section id="future-rollouts" aria-label="Six future scene rollout demonstrations">
+<h2>Future Scene Rollouts (Pred vs. GT)</h2>
+<p class="section-intro">Six qualitative examples of future-video generation. Each case presents the predicted six-view future video above the ground-truth video, with separate bird's-eye-view panels showing the corresponding ego waypoints revealed over time. The static BEV background represents the initial scene.</p>
+<div class="group">
+<h3>Six-view Future Video Generation</h3>
+<p class="group-desc">Each 2 Hz clip contains the current frame (t = 0) and eight future frames (t = 0.5–4.0 s), for a 4.5-second playback. Click a video to play; use fullscreen for fine scene details. Blue: predicted trajectory; green: ground-truth trajectory.</p>
+<figure class="full-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/future_scene_rollouts/Case_1.jpg" aria-label="Future scene rollout Case 1: six-view Pred versus GT and BEV trajectory"><source src="images/videos/future_scene_rollouts/Case_1.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>Case 1</strong><span>Pred / GT six-view video + independent BEV trajectories · 2 Hz · 0–4 s</span><a href="images/videos/future_scene_rollouts/Case_1.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+<figure class="full-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/future_scene_rollouts/Case_2.jpg" aria-label="Future scene rollout Case 2: six-view Pred versus GT and BEV trajectory"><source src="images/videos/future_scene_rollouts/Case_2.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>Case 2</strong><span>Pred / GT six-view video + independent BEV trajectories · 2 Hz · 0–4 s</span><a href="images/videos/future_scene_rollouts/Case_2.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+<figure class="full-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/future_scene_rollouts/Case_3.jpg" aria-label="Future scene rollout Case 3: six-view Pred versus GT and BEV trajectory"><source src="images/videos/future_scene_rollouts/Case_3.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>Case 3</strong><span>Pred / GT six-view video + independent BEV trajectories · 2 Hz · 0–4 s</span><a href="images/videos/future_scene_rollouts/Case_3.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+<figure class="full-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/future_scene_rollouts/Case_4.jpg" aria-label="Future scene rollout Case 4: six-view Pred versus GT and BEV trajectory"><source src="images/videos/future_scene_rollouts/Case_4.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>Case 4</strong><span>Pred / GT six-view video + independent BEV trajectories · 2 Hz · 0–4 s</span><a href="images/videos/future_scene_rollouts/Case_4.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+<figure class="full-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/future_scene_rollouts/Case_5.jpg" aria-label="Future scene rollout Case 5: six-view Pred versus GT and BEV trajectory"><source src="images/videos/future_scene_rollouts/Case_5.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>Case 5</strong><span>Pred / GT six-view video + independent BEV trajectories · 2 Hz · 0–4 s</span><a href="images/videos/future_scene_rollouts/Case_5.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+<figure class="full-video">
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/future_scene_rollouts/Case_6.jpg" aria-label="Future scene rollout Case 6: six-view Pred versus GT and BEV trajectory"><source src="images/videos/future_scene_rollouts/Case_6.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<figcaption><strong>Case 6</strong><span>Pred / GT six-view video + independent BEV trajectories · 2 Hz · 0–4 s</span><a href="images/videos/future_scene_rollouts/Case_6.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="figures">
+<h2>Experimental Results &amp; Visual Analysis</h2>
+<p class="section-intro">Figures are displayed one per row at the full available content width. Click any image to inspect the original high-resolution file.</p>
+<figure class="full-figure"><a href="images/latency_epdms_comparison.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/latency_epdms_comparison.png" alt="Planning performance and inference latency" loading="lazy" decoding="async"></a><figcaption><strong>Planning performance and inference latency</strong> — EPDMS versus preprocessed-input-to-trajectory latency on NAVSIMv2. <a href="images/latency_epdms_comparison.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/qualitative_comparison.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/qualitative_comparison.png" alt="Qualitative turning comparison" loading="lazy" decoding="async"></a><figcaption><strong>Qualitative turning comparison</strong> — SV-WAM and baseline trajectory predictions on a challenging turn. <a href="images/qualitative_comparison.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/zero_shot_comparison.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/zero_shot_comparison.png" alt="Zero-shot transfer" loading="lazy" decoding="async"></a><figcaption><strong>Zero-shot transfer</strong> — A left-turn waiting-lane case under domain transfer. <a href="images/zero_shot_comparison.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/view_coverage_comparison.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/view_coverage_comparison.png" alt="Camera coverage ablation" loading="lazy" decoding="async"></a><figcaption><strong>Camera coverage ablation</strong> — Comparison of 1-, 3-, and 6-view input settings. <a href="images/view_coverage_comparison.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/attention_view_analysis.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/attention_view_analysis.png" alt="Action-to-view attention" loading="lazy" decoding="async"></a><figcaption><strong>Action-to-view attention</strong> — Attention distribution across cameras in a left-lane-change case. <a href="images/attention_view_analysis.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+</section>
+
+<section id="supplementary">
+<h2>Additional Qualitative Visualizations</h2>
+<p class="section-intro">Supplementary materials in the repository include fifteen further comparison scenarios, success and failure cases, and an additional visualization. All are shown below at full width, rather than as tiny thumbnails.</p>
+<div class="figure-group"><h3>15 Comparison Scenarios</h3><p>Five high-resolution panels, covering cases 01–15 in groups of three.</p>
+<figure class="full-figure"><a href="images/appendix/comparison_cases_01_03.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/comparison_cases_01_03.png" alt="Comparison cases 01–03" loading="lazy" decoding="async"></a><figcaption><strong>Comparison cases 01–03</strong> <a href="images/appendix/comparison_cases_01_03.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/appendix/comparison_cases_04_06.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/comparison_cases_04_06.png" alt="Comparison cases 04–06" loading="lazy" decoding="async"></a><figcaption><strong>Comparison cases 04–06</strong> <a href="images/appendix/comparison_cases_04_06.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/appendix/comparison_cases_07_09.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/comparison_cases_07_09.png" alt="Comparison cases 07–09" loading="lazy" decoding="async"></a><figcaption><strong>Comparison cases 07–09</strong> <a href="images/appendix/comparison_cases_07_09.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/appendix/comparison_cases_10_12.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/comparison_cases_10_12.png" alt="Comparison cases 10–12" loading="lazy" decoding="async"></a><figcaption><strong>Comparison cases 10–12</strong> <a href="images/appendix/comparison_cases_10_12.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/appendix/comparison_cases_13_15.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/comparison_cases_13_15.png" alt="Comparison cases 13–15" loading="lazy" decoding="async"></a><figcaption><strong>Comparison cases 13–15</strong> <a href="images/appendix/comparison_cases_13_15.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+</div>
+<div class="figure-group"><h3>Success Cases</h3>
+<figure class="full-figure"><a href="images/appendix/success_by_scenario_a.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/success_by_scenario_a.png" alt="Success by scenario — set A" loading="lazy" decoding="async"></a><figcaption><strong>Success by scenario — set A</strong> <a href="images/appendix/success_by_scenario_a.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+<figure class="full-figure"><a href="images/appendix/success_by_scenario_b.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/success_by_scenario_b.png" alt="Success by scenario — set B" loading="lazy" decoding="async"></a><figcaption><strong>Success by scenario — set B</strong> <a href="images/appendix/success_by_scenario_b.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+</div>
+<div class="figure-group"><h3>Failure Cases</h3>
+<figure class="full-figure"><a href="images/appendix/failure_cases_3case.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/failure_cases_3case.png" alt="Failure case analysis" loading="lazy" decoding="async"></a><figcaption><strong>Failure case analysis</strong> — Three cases collected in the research appendix. <a href="images/appendix/failure_cases_3case.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+</div>
+<div class="figure-group"><h3>Additional Visualization</h3>
+<figure class="full-figure"><a href="images/Mov.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/Mov.png" alt="Supplementary project visualization" loading="lazy" decoding="async"></a><figcaption><strong>Supplementary project visualization</strong> <a href="images/Mov.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
+</div>
+</section>
+<section id="inference">
+<h2>Trajectory Inference and Checkpoints</h2>
+<p class="section-intro">Six cameras with four historical frames at 2 Hz produce twelve future ego poses at 2 Hz. Run trajectory inference through one command or the Python planner API.</p>
+<div class="prose">
+<p>The <a href="https://github.com/JinyangWang427/SV-WAM#quickstart" target="_blank" rel="noopener noreferrer">inference guide</a> covers installation, input preparation, camera ordering, RGB preprocessing, and the state interface. Output poses contain x, y, and heading in the current ego rear-axle frame, spanning +0.5 to +6.0 seconds.</p>
+<p>Use the <a href="https://huggingface.co/jinyang11111/swam-nav-v4-best" target="_blank" rel="noopener noreferrer">SV-WAM best checkpoint</a> together with the <a href="https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/tree/main/vae" target="_blank" rel="noopener noreferrer">Wan2.2 VAE</a> for historical image encoding. The checkpoint includes the transformer, normalization statistics, and precomputed text embedding. Trajectory inference does not decode future video.</p>
+</div>
+<div class="buttons">
+<a class="button" href="https://arxiv.org/abs/2609.03602" target="_blank" rel="noopener noreferrer">Paper</a>
+<a class="button" href="https://github.com/JinyangWang427/SV-WAM" target="_blank" rel="noopener noreferrer">Code</a>
+<a class="button" href="https://huggingface.co/jinyang11111/swam-nav-v4-best" target="_blank" rel="noopener noreferrer">Weights</a>
+<a class="button" href="https://github.com/JinyangWang427/SV-WAM#quickstart" target="_blank" rel="noopener noreferrer">Inference Guide</a>
+</div>
+</section>
+</main>
+<footer class="container">SV-WAM · Academic Project Page · <a href="#top">Back to top</a></footer>
+<script>
+(function(){
+const videos=document.querySelectorAll("video");
+videos.forEach(function(v){v.addEventListener("play",function(){videos.forEach(function(other){if(other!==v)other.pause()})})});
+})();
+</script>
+</body>
+</html>
