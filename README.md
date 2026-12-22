@@ -1,244 +1,180 @@
 # SV-WAM
 
-Implementation for **SV-WAM: An Efficient Surround-View World-Action Model for End-to-End Autonomous Driving**.
+Trajectory inference for **SV-WAM: An Efficient Surround-View World-Action Model
+for End-to-End Autonomous Driving**.
 
-SV-WAM trains with six-view historical camera observations, future-video latent supervision, and action tokens in one masked world-action model. At deployment, the future-video branch is omitted and the action-only planner runs with a compact denoising schedule. The training objective combines action/video flow matching with a differentiable drivable-area-compliance regularizer.
+[Project page](https://jinyangwang427.github.io/SV-WAM/) ·
+[Model checkpoint](https://huggingface.co/jinyang11111/swam-nav-v4-best)
 
-This review package contains source code and selected visualizations. Model weights, datasets, map assets, pretrained video backbones, and baseline repositories are expected to be installed separately.
+Six cameras × four historical frames at 2 Hz → twelve future `(x, y, heading)`
+poses at 2 Hz. Load the planner once and call `predict()` for each observation.
+This release contains trajectory inference. Training, benchmark evaluation,
+video generation, socket servers and presentation media are outside this package.
 
-Click a video preview or its **Open MP4** link to access the corresponding file. After downloading and extracting the repository, open [`visualizations.html`](visualizations.html) in a browser for direct playback of all selected clips.
+## Install
 
-## 🎥 Qualitative Results & Visualizations
-
-### ⏱️ Latency and Planning Performance
-
-Despite processing the substantially larger input from six surround-view cameras, SV-WAM achieves lower preprocessed-input-to-trajectory latency and higher NAVSIMv2 EPDMS than the compared world-model planners.
-
-![Latency and EPDMS comparison](images/latency_epdms_comparison.png)
-
-### 🎞️ DriveLaW / DriveVLA-W0 / Ours Comparison
-
-Each clip presents the synchronized six-view trajectory projection and BEV comparison. Purple denotes **DriveVLA-W0**, blue denotes **DriveLaW**, red denotes **Ours**, and green denotes **GT**.
-
-**Comparison Case 01** · 10.0 s
-
-[![Planning comparison case 1](images/videos/planning_comparisons/comparison_case_02_poster.jpg)](images/videos/planning_comparisons/comparison_case_02.mp4)
-
-[Open MP4](images/videos/planning_comparisons/comparison_case_02.mp4)
-
-**Comparison Case 02** · 8.5 s
-
-[![Planning comparison case 2](images/videos/planning_comparisons/comparison_case_03_poster.jpg)](images/videos/planning_comparisons/comparison_case_03.mp4)
-
-[Open MP4](images/videos/planning_comparisons/comparison_case_03.mp4)
-
-**Comparison Case 03** · 7.5 s
-
-[![Planning comparison case 3](images/videos/planning_comparisons/comparison_case_04_poster.jpg)](images/videos/planning_comparisons/comparison_case_04.mp4)
-
-[Open MP4](images/videos/planning_comparisons/comparison_case_04.mp4)
-
-### 🚘 Ours Cases
-
-These examples show the performance of our planner across complex driving scenarios. Red denotes **Ours**, and green denotes **GT**.
-
-**Ours Case 01** · 10.0 s
-
-[![Ours case 1](images/videos/ours_cases/ours_case_02_poster.jpg)](images/videos/ours_cases/ours_case_02.mp4)
-
-[Open MP4](images/videos/ours_cases/ours_case_02.mp4)
-
-**Ours Case 02** · 10.0 s
-
-[![Ours case 2](images/videos/ours_cases/ours_case_03_poster.jpg)](images/videos/ours_cases/ours_case_03.mp4)
-
-[Open MP4](images/videos/ours_cases/ours_case_03.mp4)
-
-**Ours Case 03** · 4.0 s
-
-[![Ours case 3](images/videos/ours_cases/ours_case_04_poster.jpg)](images/videos/ours_cases/ours_case_04.mp4)
-
-[Open MP4](images/videos/ours_cases/ours_case_04.mp4)
-
-**Qualitative Comparison** · In a challenging NAVSIMv2 turning scenario, Ours follows the ground-truth path and road geometry more closely than DriveLaW and DriveVLA-W0.
-
-![Qualitative comparison in a challenging turning scenario](images/qualitative_comparison.png)
-
-### 👁️ Front-only vs. Surround-view Perception
-
-This video presents a common left-turn scenario in which the ego vehicle needs to enter a left-turn waiting lane. It initially shows only the front-view context, which misses the vehicle approaching from the rear-left blind zone; it then switches to all six views and highlights the previously unseen vehicle.
-
-[![Front-only to surround-view transition](images/videos/left_turn_view_transition_poster.png)](images/videos/left_turn_view_transition.mp4)
-
-[Open MP4](images/videos/left_turn_view_transition.mp4)
-
-### 🌍 Zero-Shot Transfer
-
-This in-house example evaluates zero-shot planning when entering a left-turn waiting lane. It compares our six-view model with the front-only PWM and Epona baselines, with none of the methods fine-tuned on the target domain. Epona misses the rear-left vehicle and collides, while PWM avoids the vehicle but drifts substantially from the ground truth; Ours remains closest to the ground-truth trajectory.
-
-![Zero-shot comparison](images/zero_shot_comparison.png)
-
-### 📐 View Coverage
-
-This controlled camera-coverage ablation compares the same planner with different visual inputs: **1-view** is front-only, **3-view** uses the front-left, front, and front-right cameras, and **6-view** uses the full six-camera surround view. Full six-view coverage provides rear and lateral context unavailable to the reduced-view settings, keeping the prediction closer to the ground-truth trajectory and lane center.
-
-![View coverage comparison](images/view_coverage_comparison.png)
-
-### 🔍 Attention Analysis
-
-This visualization shows action-to-view attention during a left lane change, averaged over the 30 transformer blocks. The future action tokens attend most strongly to the front-left and rear views, where the neighboring vehicle that constrains the maneuver appears, demonstrating that the planner uses side and rear context for lateral decisions.
-
-![Attention view analysis](images/attention_view_analysis.png)
-
-PDF versions of the main visualizations are available in `images/pdf/`.
-
-## 🧭 Repository Layout
-
-- `train.py` - root training entry point
-- `inference.py` - root action-only inference server entry point
-- `evaluate.py` - root nuScenes/PWM-style evaluation entry point
-- `checkpoint.py` - official Wan2.2 base-asset downloader
-- `svwam/` - configs, model, trainer, pipeline, and transforms
-- `svwam_engine/` - config-driven training engine
-- `svwam_data/` - dataset, IO, image, and video utilities
-- `svwam_nn/` - action transforms and lightweight socket runtime
-- `scripts/` - preprocessing helpers and task-specific launch scripts
-- `images/` - paper visualizations and demo media
-
-## ⚙️ Installation
+Python 3.10 or newer is required. Install the PyTorch and TorchVision builds
+appropriate for your device, then:
 
 ```bash
-conda create -n svwam python=3.10
-conda activate svwam
-pip install -r requirements.txt
+git clone https://github.com/JinyangWang427/SV-WAM.git
+cd SV-WAM
 pip install -e .
 ```
 
-Install CUDA-compatible `torch` and `torchvision` wheels for your platform if the default wheels do not match your environment.
+The checked PPU environment is Python 3.12, PyTorch 2.9.0, TorchVision 0.24.0,
+Diffusers 0.36.0, Transformers 4.57.1 and PEFT 0.17.1. No NAVSIM, nuPlan,
+DeepSpeed, map files or training engine is needed for inference. Hardware-specific
+PyTorch installation remains platform-specific.
 
-Optional helpers:
+## Weights
 
-```bash
-pip install -e ".[lerobot]"
-pip install -e ".[metrics]"
-```
-
-## 📦 External Assets
-
-Set paths through environment variables or command-line arguments. The code does not bundle datasets, checkpoints, maps, or baseline repositories.
-
-### Wan2.2 Base Checkpoint
-
-SV-WAM initializes from the official **Wan2.2-TI2V-5B** checkpoint. Run the bundled downloader from the repository root:
-
-```bash
-python checkpoint.py
-```
-
-By default, it downloads:
-
-- [Wan2.2-TI2V-5B-Diffusers](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers) for the base transformer, VAE, and Diffusers pipeline configuration.
-- The T5 encoder checkpoint and tokenizer files from the [original Wan2.2-TI2V-5B repository](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B), without duplicating its transformer and VAE weights.
-- The [official Wan2.2 source package](https://github.com/Wan-Video/Wan2.2), required by `scripts/compute_t5_embedding.py`.
-
-The default output layout is:
+Pass a local checkpoint directory or a Hugging Face model ID to `--checkpoint`.
+The model repository must be accessible to your account; a local asset path works
+offline. Remote model availability/access is separate from code installation.
 
 ```text
-checkpoints/
-├── Wan2.2-TI2V-5B-Diffusers/
-├── Wan2.2-TI2V-5B-T5/
-├── Wan2.2-source/
-└── checkpoint_manifest.json
+svwam-checkpoint/
+├── transformer/
+│   ├── config.json
+│   └── diffusion_pytorch_model.bin  # or diffusion_pytorch_model.safetensors
+├── norm_stats_autodrive_2hz_8action.json
+└── autodrive_t5_embedding.pt
 ```
 
-Use `python checkpoint.py --dry-run` to inspect the targets, or `--skip-t5-assets --skip-source` when only the Diffusers checkpoint is needed.
+The historical `.bin` checkpoint is supported. The name `8action` in the
+normalization file is retained for compatibility with the released assets;
+the planner predicts **12** future poses.
 
-For training initialization:
+The planner also loads the VAE encoder from
+[Wan2.2-TI2V-5B-Diffusers](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers).
+Only the `vae/` component is needed; the base transformer, tokenizer and large
+T5 encoder are not downloaded by the planner. You can pass `--vae` to use a
+local Diffusers directory containing `vae/`. Historical image encoding is still
+required even though the planner does not generate video.
 
-```bash
-export WAN_MODEL_ID="$PWD/checkpoints/Wan2.2-TI2V-5B-Diffusers"
-export WAN_PATH="$PWD/checkpoints/Wan2.2-TI2V-5B-T5"
-export WAN_SOURCE_ROOT="$PWD/checkpoints/Wan2.2-source"
-export SVWAM_TRANSFORMER_PATH="$WAN_MODEL_ID/transformer"
-```
+Set `HF_HOME` to control the Hugging Face cache. For an offline run, provide local
+checkpoint/VAE directories and set `HF_HUB_OFFLINE=1`.
 
-For inference or evaluation, keep `WAN_MODEL_ID` unchanged and set `SVWAM_TRANSFORMER_PATH` to the fine-tuned SV-WAM `transformer/` directory instead.
+## Quickstart
 
-```bash
-export SVWAM_TRANSFORMER_PATH=/path/to/svwam/checkpoint/transformer
-export SVWAM_STATS_PATH=/path/to/norm_stats.json
-export SVWAM_T5_EMBEDDING_PATH=/path/to/autodrive_t5_embedding.pt
-export OPENSCENE_ROOT=/path/to/openscene
-export NUPLAN_MAPS_ROOT=/path/to/nuplan-maps
-```
-
-Training can also use:
-
-```bash
-export SVWAM_OUTPUT_DIR=outputs/svwam_train
-export OPENSCENE_SPLIT=trainval
-export OPENSCENE_TRAIN_INDEX_CACHE=outputs/cache/openscene_trainval_action12.json
-```
-
-nuScenes evaluation uses the public PWM annotation format:
-
-```bash
-export NUSCENES_ROOT=/path/to/nuscenes
-export SVWAM_NUSCENES_OUTPUT_DIR=outputs/nuscenes_svwam_eval
-export PWM_ROOT=/path/to/Policy-World-Model
-export PWM_ANNO_PATH=/path/to/nuscenes2d_ego_temporal_infos_val.pkl
-```
-
-## 🚀 Training
-
-Default paper-aligned training config:
-
-```bash
-python train.py --config svwam.configs.autodrive_6view_train_448x224_2hz_softdac_action12
-```
-
-Useful preprocessing helpers:
-
-```bash
-python scripts/compute_norm_stats.py --help
-python scripts/compute_t5_embedding.py --help
-python scripts/convert_wan_ti2v_5b_to_diffusers.py --help
-```
-
-## ⚡ Inference
-
-Action-only inference server:
+`observation.npz` contains six image arrays and one state array, as described
+below. The output is a float32 NumPy trajectory of shape `(12, 3)`:
 
 ```bash
 python inference.py \
-  --model_id "$WAN_MODEL_ID" \
-  --transformer_path "$SVWAM_TRANSFORMER_PATH" \
-  --stats_path "$SVWAM_STATS_PATH" \
-  --t5_embedding_pkl "$SVWAM_T5_EMBEDDING_PATH" \
-  --future_action_tokens 12 \
-  --action_chunk 12
+  --checkpoint /path/to/svwam-checkpoint \
+  --vae /path/to/Wan2.2-TI2V-5B-Diffusers \
+  --input observation.npz \
+  --output trajectory.npy \
+  --device cuda --steps 10 --seed 1234
 ```
 
-The inference path predicts action tokens directly and does not decode future video by default.
+The installed `svwam-infer` command calls the same implementation. Use
+`--output trajectory.json` for poses together with column, unit, coordinate-frame
+and timestamp metadata. `--device cpu` is supported for a slow diagnostic run.
 
-## 📊 Evaluation
+Python API:
 
-nuScenes/PWM-style planning evaluation:
+```python
+import numpy as np
+from svwam import SVWAMPlanner, VIEW_KEYS
+
+planner = SVWAMPlanner.from_pretrained(
+    "/path/to/svwam-checkpoint",
+    vae_model="/path/to/Wan2.2-TI2V-5B-Diffusers",
+    device="cuda",
+)
+with np.load("observation.npz", allow_pickle=False) as sample:
+    images = {name: sample[name] for name in VIEW_KEYS}
+    state = sample["ego_state"]
+trajectory = planner.predict(images, state, steps=10, seed=1234)
+```
+
+## Input and output contract
+
+Each image array is **uint8 RGB `[4,H,W,3]`**, oldest to newest, with the same
+four observation timestamps in every camera. Supply RGB, not BGR; channel
+semantics cannot be inferred from an array. Float images, CHW layout,
+missing cameras and incomplete histories are rejected. Preprocessing resizes to
+455×256 with bilinear interpolation and center-crops to 448×224, matching the
+checkpoint's inference preprocessing.
+
+The camera order is fixed and independent of dictionary insertion order:
+
+| NPZ/API key | Physical camera | OpenScene metadata key |
+|---|---|---|
+| `front_left` | front left | `CAM_L0` |
+| `front` | front | `CAM_F0` |
+| `front_right` | front right | `CAM_R0` |
+| `rear_right` | rear right | `CAM_R2` |
+| `rear` | rear | `CAM_B0` |
+| `rear_left` | rear left | `CAM_L2` |
+
+`ego_state` is finite float `[4,8]` at the corresponding history timestamps:
+`[command_0, command_1, command_2, command_3, vx, vy, ax, ay]`. Preserve the
+OpenScene/NAVSIM command encoding and ego-coordinate velocity/acceleration;
+do not reorder the command channels. The supplied statistics normalize the
+continuous state dimensions while retaining the native command bits.
+
+The output columns are **`[x_m, y_m, heading_rad]`**, relative to the current
+ego rear-axle pose. x is forward and y is left. Row 0 is at +0.5 s and row 11
+at +6.0 s; the current pose is not included. Relative model increments are
+accumulated as SE(2) poses, not added as independent global x/y offsets.
+
+Create an input file from your own observation arrays:
+
+```python
+np.savez_compressed("observation.npz", ego_state=state, **images)
+```
+
+## Optional NAVSIM input preparation
+
+This helper reads a trusted OpenScene/NAVSIM log pickle and only its four
+historical camera frames. It does not need the NAVSIM Python package or future
+ground-truth data:
 
 ```bash
-python evaluate.py \
-  --dataroot "$NUSCENES_ROOT" \
-  --pwm_root "$PWM_ROOT" \
-  --pwm_anno_path "$PWM_ANNO_PATH" \
-  --model_id "$WAN_MODEL_ID" \
-  --transformer_path "$SVWAM_TRANSFORMER_PATH" \
-  --stats_path "$SVWAM_STATS_PATH" \
-  --t5_embedding_pkl "$SVWAM_T5_EMBEDDING_PATH"
+python examples/prepare_navsim.py \
+  --metadata /path/to/meta_datas/test/one_log.pkl \
+  --sensor-root /path/to/sensor_blobs/test \
+  --frame-index 94 \
+  --output observation.npz
 ```
 
-For OpenScene/NAVSIM action-only demos:
+The chosen frame index is the current/last history frame, so it must be at least
+3. Dataset and model assets are obtained separately and are not bundled here.
+
+## Code layout and checks
+
+```text
+inference.py                # thin CLI entry
+svwam/
+  cli.py                    # common file-based CLI
+  planner.py                # checkpoint loading and predict()
+  preprocessing.py          # camera/state/trajectory contract
+  sampling.py               # action-only sampler
+  models/transformer.py     # checkpoint-compatible model
+examples/prepare_navsim.py  # optional dataset adapter
+tests/                      # input, normalization and asset contracts
+```
 
 ```bash
-python scripts/demo_navsim_action_only.py --help
-python scripts/inference_server_navsim.py --help
+python -m unittest discover -s tests -v
 ```
+
+The inference refactor is checked against the previous implementation using
+the same checkpoint, real observations, device and random seed. This is a
+functional regression check, not a reproduction of full benchmark scores.
+
+## Acknowledgments and license
+
+SV-WAM builds on the Wan/Diffusers video backbone and the GigaWorld-Policy
+world-action modeling implementation. The compact inference interface also
+draws on the explicit planner contracts in
+[NAVSIM](https://github.com/autonomousvision/navsim), the trajectory-only
+entry in [Epona](https://github.com/Kevin-thu/Epona), and the checkpoint
+documentation in [DiffusionDrive](https://github.com/hustvl/DiffusionDrive).
+
+Code is distributed under the [Apache-2.0 license](LICENSE). External model and
+dataset assets retain their respective licenses.
