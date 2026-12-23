@@ -4,7 +4,7 @@ Trajectory inference for **SV-WAM: An Efficient Surround-View World-Action Model
 for End-to-End Autonomous Driving**.
 
 [Project page](https://jinyangwang427.github.io/SV-WAM/) ·
-[Model checkpoint](https://huggingface.co/jinyang11111/swam-nav-v4-best)
+[Model checkpoint](https://huggingface.co/jinyang11111/svwam)
 
 Six cameras × four historical frames at 2 Hz → twelve future `(x, y, heading)`
 poses at 2 Hz. Load the planner once and call `predict()` for each observation.
@@ -34,7 +34,7 @@ The model repository must be accessible to your account; a local asset path work
 offline. Remote model availability/access is separate from code installation.
 
 The trajectory checkpoint is
-[`jinyang11111/swam-nav-v4-best`](https://huggingface.co/jinyang11111/swam-nav-v4-best),
+[`jinyang11111/svwam`](https://huggingface.co/jinyang11111/svwam),
 verified at revision `6264736cd081bb90a4d9d4b465b1108616b2ed3f` against the
 files used for the workshop inference check. If the repository is private,
 authenticate with an account that has access using `hf auth login`.
@@ -58,7 +58,7 @@ Verified asset identities (SHA-256):
 For a fixed-version local download:
 
 ```bash
-hf download jinyang11111/swam-nav-v4-best \
+hf download jinyang11111/svwam \
   --revision 6264736cd081bb90a4d9d4b465b1108616b2ed3f \
   --include 'transformer/*' norm_stats_autodrive_2hz_8action.json autodrive_t5_embedding.pt \
   --local-dir checkpoints/svwam

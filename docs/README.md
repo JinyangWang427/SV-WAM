@@ -5,7 +5,7 @@ Model for End-to-End Autonomous Driving**.
 
 - Website: https://jinyangwang427.github.io/SV-WAM/
 - Code and inference guide: https://github.com/JinyangWang427/SV-WAM
-- Trajectory checkpoint: https://huggingface.co/jinyang11111/swam-nav-v4-best
+- Trajectory checkpoint: https://huggingface.co/jinyang11111/svwam
 - Paper: https://arxiv.org/abs/2609.03602
 
 ## Contents
