@@ -1,4 +1,5 @@
 # Copyright 2025 The Wan Team and The HuggingFace Team. All rights reserved.
+# Modified for SV-WAM state/action conditioning and trajectory inference.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.

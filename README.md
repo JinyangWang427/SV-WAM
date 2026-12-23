@@ -52,7 +52,7 @@ For a fixed-version local download:
 
 ```bash
 hf download jinyang11111/svwam \
-  --revision e327ab8196502f3cf731457a617e1af8d583cf5c \
+  --revision 95fcf57779df36885faf14a090ac6577f32e419d \
   --local-dir checkpoints/svwam
 ```
 
@@ -204,3 +204,9 @@ SV-WAM builds on [Wan](https://github.com/Wan-Video/Wan2.2),
 
 Code and SV-WAM weights are distributed under the [Apache-2.0 license](LICENSE).
 External model and dataset assets retain their respective licenses.
+
+[OpenScene](https://github.com/OpenDriveLab/OpenScene#license-and-citation) and
+[nuPlan](https://www.nuscenes.org/nuplan) data have separate terms, including
+non-commercial use restrictions. Apache-2.0 does not relicense those datasets
+or the source data shown in demonstrations. Consult the dataset terms for data
+use and redistribution.
