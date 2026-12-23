@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="SV-WAM: An Efficient Surround-View World-Action Model for End-to-End Autonomous Driving. Project page with full-width qualitative demonstrations and visualizations.">
+<meta name="description" content="SV-WAM: An Efficient Surround-View World-Action Model for End-to-End Autonomous Driving. Paper, trajectory inference code, checkpoints, and driving demonstrations.">
 <link rel="canonical" href="https://jinyangwang427.github.io/SV-WAM/">
 <meta property="og:title" content="SV-WAM | Project Page">
 <meta property="og:description" content="Surround-view world-action learning for efficient autonomous driving — paper, code, and full-resolution results.">
@@ -135,7 +135,7 @@ footer .buttons{margin-top:10px}
 <figcaption><strong>PandaSet · Case 053</strong><span>Closed-loop driving in HUGSIM · 7 s</span><a href="images/videos/hugsim/pandaset_053_medium_00_svwam_first7s.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
 </figure>
 <figure class="full-video hugsim-video">
-<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/hugsim/waymo_140045460035_0_200_hard_00_svwam_first7s.jpg" aria-label="Waymo · Closed-loop Example closed-loop driving in HUGSIM"><source src="images/videos/hugsim/waymo_140045460035_0_200_hard_00_svwam_first7s.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
+<div class="video-wrapper"><video controls muted playsinline preload="none" poster="images/videos/hugsim/waymo_140045460035_0_200_hard_00_svwam_first7s.jpg" aria-label="Waymo closed-loop driving in HUGSIM"><source src="images/videos/hugsim/waymo_140045460035_0_200_hard_00_svwam_first7s.mp4" type="video/mp4">Your browser does not support HTML5 video.</video></div>
 <figcaption><strong>Waymo · Closed-loop Example</strong><span>Closed-loop driving in HUGSIM · 7 s</span><a href="images/videos/hugsim/waymo_140045460035_0_200_hard_00_svwam_first7s.mp4" target="_blank" rel="noopener noreferrer">Open MP4 ↗</a></figcaption>
 </figure>
 </div>
@@ -150,7 +150,7 @@ footer .buttons{margin-top:10px}
 <h2>Method Overview</h2>
 <p class="section-intro">Learning from future video does not require generating future video when the planner is deployed.</p>
 <div class="method-list">
-<article><h3>Six-view perception</h3><p>Use front, lateral, and rear visual context rather than relying solely on the front-facing camera.</p></article>
+<article><h3>Six-view perception</h3><p>Observe surrounding traffic with six front, side, and rear cameras.</p></article>
 <article><h3>Joint world-action learning</h3><p>Train with action and future-video flow matching under action-centered causal attention.</p></article>
 <article><h3>Action-only inference</h3><p>Remove the future-video branch at deployment and regularize the training trajectory with drivable-area compliance.</p></article>
 </div>
@@ -158,7 +158,7 @@ footer .buttons{margin-top:10px}
 
 <section id="demos">
 <h2>Qualitative Video Demonstrations</h2>
-<p class="section-intro">Eight planning demonstration videos from the original SV-WAM repository are included below. Every clip is displayed in its own full-width player without side-by-side compression or cropping. Use fullscreen for finer trajectory inspection.</p>
+<p class="section-intro">Eight examples compare predicted ego trajectories with ground truth and driving baselines.</p>
 <div class="group"><h3>Comparison with DriveLaW and DriveVLA-W0</h3>
 <p class="group-desc">Four synchronized multi-camera and bird's-eye-view planning comparisons. Purple: DriveVLA-W0; blue: DriveLaW; red: SV-WAM; green: ground truth.</p>
 <figure class="full-video">
@@ -234,7 +234,7 @@ footer .buttons{margin-top:10px}
 
 <section id="figures">
 <h2>Experimental Results &amp; Visual Analysis</h2>
-<p class="section-intro">Figures are displayed one per row at the full available content width. Click any image to inspect the original high-resolution file.</p>
+<p class="section-intro">Planning performance, camera coverage, and zero-shot transfer.</p>
 <figure class="full-figure"><a href="images/latency_epdms_comparison.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/latency_epdms_comparison.png" alt="Planning performance and inference latency" loading="lazy" decoding="async"></a><figcaption><strong>Planning performance and inference latency</strong> — EPDMS versus preprocessed-input-to-trajectory latency on NAVSIMv2. <a href="images/latency_epdms_comparison.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
 <figure class="full-figure"><a href="images/qualitative_comparison.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/qualitative_comparison.png" alt="Qualitative turning comparison" loading="lazy" decoding="async"></a><figcaption><strong>Qualitative turning comparison</strong> — SV-WAM and baseline trajectory predictions on a challenging turn. <a href="images/qualitative_comparison.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
 <figure class="full-figure"><a href="images/zero_shot_comparison.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/zero_shot_comparison.png" alt="Zero-shot transfer" loading="lazy" decoding="async"></a><figcaption><strong>Zero-shot transfer</strong> — A left-turn waiting-lane case under domain transfer. <a href="images/zero_shot_comparison.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
@@ -244,7 +244,7 @@ footer .buttons{margin-top:10px}
 
 <section id="supplementary">
 <h2>Additional Qualitative Visualizations</h2>
-<p class="section-intro">Supplementary materials in the repository include fifteen further comparison scenarios, success and failure cases, and an additional visualization. All are shown below at full width, rather than as tiny thumbnails.</p>
+<p class="section-intro">Additional planning comparisons, successful maneuvers, and failure cases.</p>
 <div class="figure-group"><h3>15 Comparison Scenarios</h3><p>Five high-resolution panels, covering cases 01–15 in groups of three.</p>
 <figure class="full-figure"><a href="images/appendix/comparison_cases_01_03.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/comparison_cases_01_03.png" alt="Comparison cases 01–03" loading="lazy" decoding="async"></a><figcaption><strong>Comparison cases 01–03</strong> <a href="images/appendix/comparison_cases_01_03.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>
 <figure class="full-figure"><a href="images/appendix/comparison_cases_04_06.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution image"><img src="images/appendix/comparison_cases_04_06.png" alt="Comparison cases 04–06" loading="lazy" decoding="async"></a><figcaption><strong>Comparison cases 04–06</strong> <a href="images/appendix/comparison_cases_04_06.png" target="_blank" rel="noopener noreferrer">View full resolution ↗</a></figcaption></figure>

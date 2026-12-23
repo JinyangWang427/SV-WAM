@@ -29,7 +29,5 @@ Open http://localhost:8000/ in a browser.
 GitHub Pages uses **Deploy from a branch**, branch **main**, folder **/docs**.
 Push website changes to `main` to update the existing project URL. Keep relative
 media URLs relative to `docs/index.html`, since `/docs` becomes the website root.
-No separate website branch or custom Actions workflow is needed.
-
 Keep the Code, Weights and Inference Guide links synchronized with the root
 README. Repository visibility controls access to the linked code and weights.

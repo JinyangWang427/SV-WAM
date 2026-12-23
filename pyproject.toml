@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 dependencies = [
-    "torch>=2.0",
+    "torch>=2.4",
     "torchvision",
     "diffusers==0.36.0",
     "transformers>=4.57,<5",
@@ -24,6 +24,11 @@ dependencies = [
 
 [project.scripts]
 svwam-infer = "svwam.cli:main"
+
+[project.urls]
+Homepage = "https://jinyangwang427.github.io/SV-WAM/"
+Repository = "https://github.com/JinyangWang427/SV-WAM"
+Weights = "https://huggingface.co/jinyang11111/svwam"
 
 [tool.setuptools.packages.find]
 where = ["."]

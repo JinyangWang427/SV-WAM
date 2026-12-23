@@ -22,7 +22,7 @@ class TrajectorySampler:
         mean = torch.tensor(self.vae.config.latents_mean, device=device, dtype=latent.dtype).view(1, -1, 1, 1, 1)
         inverse_std = 1.0 / torch.tensor(self.vae.config.latents_std, device=device, dtype=latent.dtype).view(1, -1, 1, 1, 1)
         latent = ((latent - mean) * inverse_std)[:, :, 1:].contiguous()
-        # Keep the original draw order for fixed-seed regression.
+        # Sample actions before video noise to preserve the checkpoint's draw order.
         action = randn_tensor((1, 12, 3), generator=generator, device=device, dtype=torch.float32)
         noise = randn_tensor(latent.shape, generator=generator, device=device, dtype=torch.float32)
         mask = torch.ones((1, 1, *latent.shape[2:]), device=device, dtype=torch.float32)

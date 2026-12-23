@@ -1,3 +1,17 @@
+# Copyright 2025 The Wan Team and The HuggingFace Team. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 import math
 from typing import Any, Dict, Optional, Tuple, Union
 
@@ -520,40 +534,11 @@ class WanTransformerBlock(nn.Module):
 class CasualWorldActionTransformer(
     ModelMixin, ConfigMixin, PeftAdapterMixin, FromOriginalModelMixin, CacheMixin, AttentionMixin
 ):
-    r"""
-    A Transformer model for video-like data used in the Wan model.
+    """Wan backbone with state and trajectory token projections.
 
-    Args:
-        patch_size (`Tuple[int]`, defaults to `(1, 2, 2)`):
-            3D patch dimensions for video embedding (t_patch, h_patch, w_patch).
-        num_attention_heads (`int`, defaults to `40`):
-            Fixed length for text embeddings.
-        attention_head_dim (`int`, defaults to `128`):
-            The number of channels in each head.
-        in_channels (`int`, defaults to `16`):
-            The number of channels in the input.
-        out_channels (`int`, defaults to `16`):
-            The number of channels in the output.
-        text_dim (`int`, defaults to `512`):
-            Input dimension for text embeddings.
-        freq_dim (`int`, defaults to `256`):
-            Dimension for sinusoidal time embeddings.
-        ffn_dim (`int`, defaults to `13824`):
-            Intermediate dimension in feed-forward network.
-        num_layers (`int`, defaults to `40`):
-            The number of layers of transformer blocks to use.
-        window_size (`Tuple[int]`, defaults to `(-1, -1)`):
-            Window size for local attention (-1 indicates global attention).
-        cross_attn_norm (`bool`, defaults to `True`):
-            Enable cross-attention normalization.
-        qk_norm (`bool`, defaults to `True`):
-            Enable query/key normalization.
-        eps (`float`, defaults to `1e-6`):
-            Epsilon value for normalization layers.
-        add_img_emb (`bool`, defaults to `False`):
-            Whether to use img_emb.
-        added_kv_proj_dim (`int`, *optional*, defaults to `None`):
-            The number of channels to use for the added key and value projections. If `None`, no projection is used.
+    Model dimensions are loaded from the checkpoint's transformer/config.json.
+    The class name is retained for compatibility with that configuration.
+    Forward returns predicted trajectory-action increments.
     """
 
     _supports_gradient_checkpointing = True
@@ -666,7 +651,7 @@ class CasualWorldActionTransformer(
         )
 
     def forward(self, *args, **kwargs):
-        """The public release only predicts trajectory actions."""
+        """Predict trajectory-action increments."""
         return self._forward_inference_action_only(*args, **kwargs)
 
     def _build_attention_mask(
@@ -693,16 +678,16 @@ class CasualWorldActionTransformer(
         self,
         noisy_latents: torch.Tensor = None,
         ref_latents: torch.Tensor = None,
-        timestep: torch.LongTensor = None,
+        timestep: torch.Tensor = None,
         encoder_hidden_states: torch.Tensor = None,
         encoder_hidden_states_image: Optional[torch.Tensor] = None,
         return_dict: bool = True,
         attention_kwargs: Optional[Dict[str, Any]] = None,
-        state: Optional[Dict[str, Any]] = None,
+        state: Optional[torch.Tensor] = None,
         action: Optional[torch.Tensor] = None,
         history_action_tokens: int = 0,
     ) -> Union[torch.Tensor, Dict[str, torch.Tensor]]:
-        # 1. Handle LoRA scaling (match training)
+        # Apply optional LoRA scaling.
         if attention_kwargs is not None:
             attention_kwargs = attention_kwargs.copy()
             lora_scale = attention_kwargs.pop("scale", 1.0)
@@ -712,16 +697,14 @@ class CasualWorldActionTransformer(
         if USE_PEFT_BACKEND:
             scale_lora_layers(self, lora_scale)
 
-        # 2. Prepare video shape metadata
-        # In inference, noisy_latents is the input at the current denoising step
+        # Image tokens use the checkpoint's spatial patch layout.
         hidden_states = torch.cat([ref_latents, noisy_latents], dim=2)
         batch_size, num_channels, num_frames, height, width = hidden_states.shape
         p_t, p_h, p_w = self.config.patch_size
         post_patch_height = height // p_h
         post_patch_width = width // p_w
 
-        # 3. Encode robot tokens (state & action)
-        # Note: in inference, action may be all-zero noise or the previous sampling step output
+        # Encode the historical ego states and current trajectory sample.
         action_states = self.action_encoder(action)
         state_states = self.state_encoder(state)
         num_action_tokens = action_states.shape[1]
@@ -729,17 +712,15 @@ class CasualWorldActionTransformer(
         num_ref_tokens = int(ref_latents.shape[2]) * post_patch_width * post_patch_height
         extra_states = torch.cat([state_states, action_states], dim=1)
 
-        # 4. Get rotary positional embeddings (RoPE)
-        # Compute the original RoPE first, then concatenate following the interleaving order
+        # Align rotary embeddings with the state/image/action token order.
         rotary_emb = self.rope(hidden_states)
         extra_rotary_emb = self.action_rope(extra_states)
 
-        # 5. Patchify video latents
+        # Embed image patches.
         hidden_states = self.patch_embedding(hidden_states.to(torch.bfloat16))
         hidden_states = hidden_states.flatten(2).transpose(1, 2)
 
-        # 6. Core: re-order tokens
-        # Order: [State(1), Ref_Video(spatial), Action(T), Noisy_Video(spatial * (T-1))]
+        # Token order: [historical states, reference image patches, actions].
         hidden_states = torch.cat(
             [
                 extra_states[:, :num_state_tokens],
