@@ -52,8 +52,7 @@ For a fixed-version local download:
 
 ```bash
 hf download jinyang11111/svwam \
-  --revision 6264736cd081bb90a4d9d4b465b1108616b2ed3f \
-  --include 'transformer/*' norm_stats_autodrive_2hz_8action.json autodrive_t5_embedding.pt \
+  --revision e327ab8196502f3cf731457a617e1af8d583cf5c \
   --local-dir checkpoints/svwam
 ```
 
